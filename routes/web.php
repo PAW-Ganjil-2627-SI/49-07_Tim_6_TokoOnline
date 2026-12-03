@@ -1,8 +1,12 @@
 <?php
 
 use App\Http\Controllers\AlamatController;
+use App\Http\Controllers\MerekController;
 use App\Http\Controllers\PengirimanController;
+use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\VarianController;
+use App\Http\Controllers\VoucherController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -97,3 +101,11 @@ Route::put('/alamat/{id}', [AlamatController::class, 'update'])
 
 Route::delete('/alamat/{id}', [AlamatController::class, 'destroy'])
     ->name('alamat.destroy');
+
+// Modul Produk, Merek, dan Varian (Rio)
+Route::resource('merek', MerekController::class);
+Route::resource('produk', ProdukController::class);
+Route::resource('varian', VarianController::class)->except(['edit', 'update']);
+
+// Modul Voucher & Promo (Rahma)
+Route::resource('voucher', VoucherController::class)->except(['show']);

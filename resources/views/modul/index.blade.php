@@ -15,6 +15,8 @@
             <a class="nav-link" href="{{ route('profil.index') }}">Profil Pelanggan</a>
             <a class="nav-link" href="{{ route('alamat.index') }}">Kelola Alamat</a>
             <a class="nav-link active" href="{{ route('modul.index') }}">Modul RBAC</a>
+            <a class="nav-link" href="{{ route('produk.index') }}">Produk</a>
+            <a class="nav-link" href="{{ route('voucher.index') }}">Voucher</a>
             <a class="nav-link" href="{{ route('pengiriman.index') }}">Ekspedisi Kirim</a>
         </div>
         <div class="d-flex align-items-center">

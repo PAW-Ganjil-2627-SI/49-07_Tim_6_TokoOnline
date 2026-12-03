@@ -5,7 +5,10 @@ namespace Tests\Feature;
 use App\Models\Alamat;
 use App\Models\Merek;
 use App\Models\Pengiriman;
+use App\Models\Produk;
 use App\Models\User;
+use App\Models\Varian;
+use App\Models\Voucher;
 use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -136,5 +139,89 @@ class ModulesIntegrationTest extends TestCase
 
         $this->delete("/alamat/{$alamat->id}")->assertRedirect('/alamat');
         $this->assertDatabaseMissing('tb_alamat', ['id' => $alamat->id]);
+    }
+
+    public function test_rio_merek_produk_varian_web_crud(): void
+    {
+        $this->get('/merek')->assertStatus(200);
+        $this->get('/merek/create')->assertStatus(200);
+
+        $this->post('/merek', ['nama_merek' => 'Erigo'])->assertRedirect('/merek');
+        $merek = Merek::firstOrFail();
+
+        $this->get("/merek/{$merek->id}/edit")->assertStatus(200);
+        $this->put("/merek/{$merek->id}", ['nama_merek' => 'Erigo Indonesia'])->assertRedirect('/merek');
+
+        $this->get('/produk')->assertStatus(200);
+        $this->get('/produk/create')->assertStatus(200);
+
+        $this->post('/produk', [
+            'nama_produk' => 'Kaos Polos',
+            'merek_id' => $merek->id,
+            'harga' => 99000,
+            'berat_gram' => 250,
+            'panjang_cm' => 30,
+            'lebar_cm' => 25,
+            'tinggi_cm' => 3,
+        ])->assertRedirect('/produk');
+
+        $produk = Produk::firstOrFail();
+        $this->get("/produk/{$produk->id}/edit")->assertStatus(200);
+        $this->put("/produk/{$produk->id}", [
+            'nama_produk' => 'Kaos Oversize',
+            'merek_id' => $merek->id,
+            'harga' => 119000,
+            'berat_gram' => 300,
+            'panjang_cm' => 32,
+            'lebar_cm' => 26,
+            'tinggi_cm' => 4,
+        ])->assertRedirect('/produk');
+
+        $this->get('/varian')->assertStatus(200);
+        $this->get('/varian/create')->assertStatus(200);
+        $this->post('/varian', [
+            'produk_id' => $produk->id,
+            'warna' => 'Hitam',
+            'ukuran' => 'L',
+            'stok' => 25,
+        ])->assertRedirect('/varian');
+
+        $varian = Varian::firstOrFail();
+        $this->delete("/varian/{$varian->id}")->assertRedirect('/varian');
+        $this->delete("/produk/{$produk->id}")->assertRedirect('/produk');
+        $this->delete("/merek/{$merek->id}")->assertRedirect('/merek');
+
+        $this->assertDatabaseMissing('varian', ['id' => $varian->id]);
+        $this->assertDatabaseMissing('produk', ['id' => $produk->id]);
+        $this->assertDatabaseMissing('merek', ['id' => $merek->id]);
+    }
+
+    public function test_rahma_voucher_crud(): void
+    {
+        $this->get('/voucher')->assertStatus(200);
+        $this->get('/voucher/create')->assertStatus(200);
+
+        $this->post('/voucher', [
+            'kode_voucher' => 'NUSACART10',
+            'jenis_diskon' => 'persen',
+            'nilai_diskon' => 10,
+            'syarat_min_belanja' => 100000,
+        ])->assertRedirect('/voucher');
+
+        $voucher = Voucher::firstOrFail();
+        $this->get('/voucher')->assertStatus(200)->assertSee('NUSACART10');
+        $this->get("/voucher/{$voucher->id}/edit")->assertStatus(200);
+
+        $this->put("/voucher/{$voucher->id}", [
+            'kode_voucher' => 'NUSACART20K',
+            'jenis_diskon' => 'nominal',
+            'nilai_diskon' => 20000,
+            'syarat_min_belanja' => 150000,
+        ])->assertRedirect('/voucher');
+
+        $this->assertDatabaseHas('vouchers', ['kode_voucher' => 'NUSACART20K']);
+
+        $this->delete("/voucher/{$voucher->id}")->assertRedirect('/voucher');
+        $this->assertDatabaseMissing('vouchers', ['id' => $voucher->id]);
     }
 }
