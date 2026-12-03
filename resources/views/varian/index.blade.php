@@ -1,69 +1,69 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Data Varian - NUSACART</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
-        <a class="navbar-brand fw-bold" href="{{ route('home') }}">Nusacart</a>
-        <div class="navbar-nav ms-auto gap-2">
-            <a class="nav-link" href="{{ route('home') }}">Beranda</a>
-            <a class="nav-link" href="{{ route('merek.index') }}">Merek</a>
-            <a class="nav-link" href="{{ route('produk.index') }}">Produk</a>
-            <a class="nav-link active" href="{{ route('varian.index') }}">Varian</a>
-            <a class="nav-link" href="{{ route('voucher.index') }}">Voucher</a>
-            <a class="nav-link" href="{{ route('pengiriman.index') }}">Ekspedisi</a>
+@extends('layouts.app')
+
+@section('title', 'Data Varian - Nusacart')
+@section('subtitle', 'Master Data Varian Produk')
+
+@section('content')
+    <section class="card">
+        <div class="toolbar">
+            <div>
+                <h2>Daftar Varian NUSACART</h2>
+                <p class="subtitle">Kelola varian warna, ukuran, dan stok produk.</p>
+            </div>
+            <div class="toolbar-actions">
+                <a href="{{ route('varian.create') }}" class="btn">+ Tambah Varian</a>
+                <a href="{{ route('merek.index') }}" class="btn btn-navy btn-sm">Kelola Merek</a>
+                <a href="{{ route('produk.index') }}" class="btn btn-outline btn-sm">Kelola Produk</a>
+            </div>
         </div>
-    </nav>
-
-    <div class="container mt-4">
-        <h2>Daftar Varian NUSACART</h2>
-        <hr>
-
-        <a href="{{ route('merek.index') }}" class="btn btn-secondary mb-3">Kelola Merek</a>
-        <a href="{{ route('produk.index') }}" class="btn btn-secondary mb-3">Kelola Produk</a>
-        <a href="{{ route('varian.create') }}" class="btn btn-primary mb-3">Tambah Varian</a>
 
         @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
+            <div class="alert-success">{{ session('success') }}</div>
         @endif
 
-        <table class="table table-bordered">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>ID Produk</th>
-                    <th>Warna</th>
-                    <th>Ukuran</th>
-                    <th>Stok</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($varian as $key => $item)
-                <tr>
-                    <td>{{ $key + 1 }}</td>
-                    <td>{{ $item->produk_id }}</td>
-                    <td>{{ $item->warna }}</td>
-                    <td>{{ $item->ukuran }}</td>
-                    <td>{{ $item->stok }}</td>
-                    <td>
-                        <form action="{{ route('varian.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin hapus varian ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                        </form>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="6" class="text-center">Belum ada data varian.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-</body>
-</html>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>ID Produk</th>
+                        <th>Warna</th>
+                        <th>Ukuran</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($varian as $key => $item)
+                        <tr>
+                            <td>{{ $key + 1 }}</td>
+                            <td><span class="badge badge-navy">#{{ $item->produk_id }}</span></td>
+                            <td>{{ $item->warna }}</td>
+                            <td><span class="badge badge-gold">{{ $item->ukuran }}</span></td>
+                            <td>{{ $item->stok }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <form action="{{ route('varian.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin hapus varian ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Belum ada data varian.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+@endsection
+
+@section('footer')
+    <p><strong>Identitas Mahasiswa</strong></p>
+    <p>NIM: 102022500097 | Kelas: SI4907</p>
+    <p>Modul: Merek, Produk &amp; Varian</p>
+@endsection

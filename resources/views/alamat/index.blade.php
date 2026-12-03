@@ -1,79 +1,66 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nusacart - Kelola Alamat (CRUD)</title>
-    <link rel="stylesheet" href="{{ asset('css/pelanggan.css') }}">
-</head>
-<body>
-    <header>
-        <div>
-            <h1>Nusacart</h1>
-            <p>Kelola Alamat Pengiriman (CRUD)</p>
+@extends('layouts.app')
+
+@section('title', 'Kelola Alamat - Nusacart')
+@section('subtitle', 'Kelola Alamat Pengiriman (CRUD)')
+
+@section('content')
+    @if (session('pesan'))
+        <div class="alert-success">{{ session('pesan') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert-error">
+            <strong>Periksa kembali input Anda:</strong>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
-        <nav class="top-nav">
-            <a href="{{ route('home') }}">Beranda</a>
-            <a href="{{ route('profil.index') }}">Profil Pelanggan</a>
-            <a href="{{ route('alamat.index') }}">Kelola Alamat</a>
-            <a href="{{ route('modul.index') }}">Modul RBAC</a>
-            <a href="{{ route('produk.index') }}">Produk</a>
-            <a href="{{ route('voucher.index') }}">Voucher</a>
-            <a href="{{ route('pengiriman.index') }}">Ekspedisi Kirim</a>
-        </nav>
-    </header>
+    @endif
 
-    <main class="container">
-        @if (session('pesan'))
-            <div class="alert-success">{{ session('pesan') }}</div>
-        @endif
+    <section class="card">
+        <h2>{{ $alamatEdit ? 'Edit Alamat' : 'Tambah Alamat Baru' }}</h2>
+        <form method="POST" action="{{ $alamatEdit ? route('alamat.update', $alamatEdit->id) : route('alamat.store') }}">
+            @csrf
+            @if ($alamatEdit)
+                @method('PUT')
+            @endif
 
-        @if ($errors->any())
-            <div class="alert-error">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+            <div class="form-group">
+                <label for="nama">Nama Penerima</label>
+                <input type="text" id="nama" name="nama" value="{{ old('nama', $alamatEdit->nama ?? '') }}" required>
             </div>
-        @endif
 
-        <!-- Form Tambah / Edit Alamat -->
-        <section class="profile">
-            <h2>{{ $alamatEdit ? 'Edit Alamat' : 'Tambah Alamat Baru' }}</h2>
-            <form method="POST" action="{{ $alamatEdit ? route('alamat.update', $alamatEdit->id) : route('alamat.store') }}">
-                @csrf
+            <div class="form-group">
+                <label for="alamat">Alamat Lengkap</label>
+                <textarea id="alamat" name="alamat" required>{{ old('alamat', $alamatEdit->alamat ?? '') }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="telepon">No. Telepon/HP</label>
+                <input type="text" id="telepon" name="telepon" value="{{ old('telepon', $alamatEdit->telepon ?? '') }}" required>
+            </div>
+
+            <div class="form-actions">
                 @if ($alamatEdit)
-                    @method('PUT')
+                    <button type="submit" class="btn">Update Alamat</button>
+                    <a href="{{ route('alamat.index') }}" class="btn btn-outline">Batal</a>
+                @else
+                    <button type="submit" class="btn">Simpan Alamat</button>
                 @endif
+            </div>
+        </form>
+    </section>
 
-                <p>
-                    <label for="nama">Nama Penerima:</label>
-                    <input type="text" id="nama" name="nama" value="{{ old('nama', $alamatEdit->nama ?? '') }}" required>
-                </p>
-                <p>
-                    <label for="alamat">Alamat Lengkap:</label>
-                    <textarea id="alamat" name="alamat" required>{{ old('alamat', $alamatEdit->alamat ?? '') }}</textarea>
-                </p>
-                <p>
-                    <label for="telepon">No. Telepon/HP:</label>
-                    <input type="text" id="telepon" name="telepon" value="{{ old('telepon', $alamatEdit->telepon ?? '') }}" required>
-                </p>
-                <div>
-                    @if ($alamatEdit)
-                        <button type="submit" class="button">Update Alamat</button>
-                        <a href="{{ route('alamat.index') }}" class="button button-secondary">Batal</a>
-                    @else
-                        <button type="submit" class="button">Simpan Alamat</button>
-                    @endif
-                </div>
-            </form>
-        </section>
-
-        <!-- Tabel Menampilkan & Mengelola Daftar Alamat -->
-        <section class="profile">
+    <section class="card">
+        <div class="toolbar">
             <h2>Daftar Alamat Tersimpan</h2>
-            <table class="alamat-table">
+            <a href="{{ route('profil.index') }}" class="btn btn-navy btn-sm">&larr; Kembali ke Profil</a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
                 <thead>
                     <tr>
                         <th>No</th>
@@ -87,16 +74,18 @@
                     @forelse ($daftarAlamat as $item)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $item->nama }}</td>
+                            <td><strong>{{ $item->nama }}</strong></td>
                             <td>{{ $item->alamat }}</td>
                             <td>{{ $item->telepon }}</td>
                             <td>
-                                <a href="{{ route('alamat.index', ['edit' => $item->id]) }}" class="btn-link-edit">Edit</a>
-                                <form action="{{ route('alamat.destroy', $item->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus alamat ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-link-delete">Hapus</button>
-                                </form>
+                                <div class="action-buttons">
+                                    <a href="{{ route('alamat.index', ['edit' => $item->id]) }}" class="btn btn-sm">Edit</a>
+                                    <form action="{{ route('alamat.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus alamat ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -106,14 +95,12 @@
                     @endforelse
                 </tbody>
             </table>
-            <br>
-            <a href="{{ route('profil.index') }}" class="button">&larr; Kembali ke Profil</a>
-        </section>
-    </main>
+        </div>
+    </section>
+@endsection
 
-    <footer>
-        <p>NIM: 102022500051</p>
-        <p>Modul: Pelanggan &amp; Alamat (CRUD)</p>
-    </footer>
-</body>
-</html>
+@section('footer')
+    <p><strong>Identitas Mahasiswa</strong></p>
+    <p>NIM: 102022500051 | Kelas: SI4907</p>
+    <p>Modul: Pelanggan &amp; Alamat (CRUD)</p>
+@endsection

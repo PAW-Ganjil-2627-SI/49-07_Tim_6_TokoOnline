@@ -1,26 +1,35 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Merek - NUSACART</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-</head>
-<body>
-    <div class="container mt-5 mb-5">
+@extends('layouts.app')
+
+@section('title', 'Edit Merek - Nusacart')
+@section('subtitle', 'Ubah Data Merek')
+
+@section('content')
+    <section class="card form-card">
         <h2>Edit Merek</h2>
-        <hr>
+
+        @if ($errors->any())
+            <div class="alert-error">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <form action="{{ route('merek.update', $merek->id) }}" method="POST">
             @csrf
             @method('PUT')
 
-            <div class="mb-3">
-                <label for="nama_merek" class="form-label">Nama Merek</label>
-                <input type="text" class="form-control" id="nama_merek" name="nama_merek" value="{{ $merek->nama_merek }}" required>
+            <div class="form-group">
+                <label for="nama_merek">Nama Merek</label>
+                <input type="text" id="nama_merek" name="nama_merek" value="{{ old('nama_merek', $merek->nama_merek) }}" required>
             </div>
 
-            <button type="submit" class="btn btn-primary">Update</button>
-            <a href="{{ route('merek.index') }}" class="btn btn-secondary">Kembali</a>
+            <div class="form-actions">
+                <button type="submit" class="btn">Update Merek</button>
+                <a href="{{ route('merek.index') }}" class="btn btn-outline">Kembali</a>
+            </div>
         </form>
-    </div>
-</body>
-</html>
+    </section>
+@endsection
