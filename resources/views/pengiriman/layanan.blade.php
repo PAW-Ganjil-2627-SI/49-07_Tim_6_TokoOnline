@@ -11,6 +11,8 @@
         <div class="logo">nusacart</div>
         <nav>
             <a href="{{ route('home') }}">Beranda</a>
+            <a href="{{ route('profil.index') }}">Profil</a>
+            <a href="{{ route('alamat.index') }}">Alamat</a>
             <a href="{{ route('modul.index') }}">Modul RBAC</a>
             <a href="{{ route('pengiriman.index') }}">Data Ekspedisi</a>
             <a href="{{ route('pengiriman.create') }}">Tambah Ekspedisi</a>

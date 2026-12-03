@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Alamat;
 use App\Models\Merek;
 use App\Models\Pengiriman;
 use App\Models\User;
@@ -105,5 +106,35 @@ class ModulesIntegrationTest extends TestCase
 
         $this->delete("/pengiriman/{$pengiriman->id}")->assertRedirect('/pengiriman');
         $this->assertDatabaseMissing('pengiriman', ['id' => $pengiriman->id]);
+    }
+
+    public function test_profil_and_alamat_crud(): void
+    {
+        $this->seed(UserSeeder::class);
+
+        $this->get('/profil')->assertStatus(200)->assertSee('Claudia Azzahra');
+        $this->get('/alamat')->assertStatus(200)->assertSee('Daftar Alamat Tersimpan');
+
+        $this->post('/alamat', [
+            'nama' => 'Claudia',
+            'alamat' => 'Jl. Telekomunikasi No. 1 Bandung',
+            'telepon' => '081234567890',
+        ])->assertRedirect('/alamat');
+
+        $alamat = Alamat::firstOrFail();
+
+        $this->get('/alamat')->assertStatus(200)->assertSee('Jl. Telekomunikasi No. 1 Bandung');
+        $this->get("/alamat?edit={$alamat->id}")->assertStatus(200)->assertSee('Edit Alamat');
+
+        $this->put("/alamat/{$alamat->id}", [
+            'nama' => 'Claudia Azzahra',
+            'alamat' => 'Jl. Bojongsoang No. 10 Bandung',
+            'telepon' => '081299998888',
+        ])->assertRedirect('/alamat');
+
+        $this->assertDatabaseHas('tb_alamat', ['nama' => 'Claudia Azzahra']);
+
+        $this->delete("/alamat/{$alamat->id}")->assertRedirect('/alamat');
+        $this->assertDatabaseMissing('tb_alamat', ['id' => $alamat->id]);
     }
 }

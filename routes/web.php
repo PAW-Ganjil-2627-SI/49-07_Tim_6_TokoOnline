@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\PengirimanController;
+use App\Http\Controllers\ProfilController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -79,3 +81,19 @@ Route::put('/pengiriman/{id}', [PengirimanController::class, 'update'])
 
 Route::delete('/pengiriman/{id}', [PengirimanController::class, 'destroy'])
     ->name('pengiriman.destroy');
+
+// Modul Pelanggan & Kelola Alamat (Claudia)
+Route::get('/profil', [ProfilController::class, 'index'])
+    ->name('profil.index');
+
+Route::get('/alamat', [AlamatController::class, 'index'])
+    ->name('alamat.index');
+
+Route::post('/alamat', [AlamatController::class, 'store'])
+    ->name('alamat.store');
+
+Route::put('/alamat/{id}', [AlamatController::class, 'update'])
+    ->name('alamat.update');
+
+Route::delete('/alamat/{id}', [AlamatController::class, 'destroy'])
+    ->name('alamat.destroy');

@@ -11,6 +11,8 @@
         <a class="navbar-brand fw-bold" href="{{ route('home') }}">Nusacart</a>
         <div class="navbar-nav ms-auto gap-3">
             <a class="nav-link text-white" href="{{ route('home') }}">Beranda</a>
+            <a class="nav-link text-white" href="{{ route('profil.index') }}">Profil Pelanggan</a>
+            <a class="nav-link text-white" href="{{ route('alamat.index') }}">Kelola Alamat</a>
             <a class="nav-link text-white" href="{{ route('pengiriman.index') }}">Ekspedisi Kirim</a>
         </div>
     </nav>

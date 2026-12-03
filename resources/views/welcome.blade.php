@@ -11,6 +11,8 @@
         <a class="navbar-brand fw-bold" href="{{ route('home') }}">Nusacart — Tim 6</a>
         <div class="navbar-nav ms-auto gap-2">
             <a class="nav-link active" href="{{ route('home') }}">Beranda</a>
+            <a class="nav-link" href="{{ route('profil.index') }}">Profil Pelanggan</a>
+            <a class="nav-link" href="{{ route('alamat.index') }}">Kelola Alamat</a>
             <a class="nav-link" href="{{ route('modul.index') }}">Modul RBAC</a>
             <a class="nav-link" href="{{ route('pengiriman.index') }}">Ekspedisi Kirim</a>
             <a class="nav-link" href="{{ url('/api/users') }}" target="_blank">API Users</a>
@@ -29,7 +31,22 @@
         </div>
 
         <div class="row g-4">
-            <div class="col-md-4">
+            <div class="col-md-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Profil &amp; Alamat Pelanggan</h5>
+                        <p class="card-text text-muted small flex-grow-1">
+                            Halaman profil akun pelanggan dan CRUD alamat pengiriman (Tambah, Edit, Hapus).
+                        </p>
+                        <div class="d-grid gap-2">
+                            <a href="{{ route('profil.index') }}" class="btn btn-warning btn-sm fw-bold">Profil Pelanggan</a>
+                            <a href="{{ route('alamat.index') }}" class="btn btn-outline-dark btn-sm">Kelola Alamat</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title fw-bold">Modul RBAC &amp; Users</h5>
@@ -45,7 +62,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title fw-bold">Modul Ekspedisi Kirim</h5>
@@ -60,7 +77,7 @@
                 </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title fw-bold">Modul Merek (REST API)</h5>
