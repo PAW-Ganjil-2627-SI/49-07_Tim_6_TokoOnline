@@ -17,13 +17,27 @@
             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
             <a href="{{ route('profil.index') }}" class="{{ request()->routeIs('profil.*') ? 'active' : '' }}">Profil</a>
             <a href="{{ route('alamat.index') }}" class="{{ request()->routeIs('alamat.*') ? 'active' : '' }}">Alamat</a>
-            <a href="{{ route('modul.index') }}" class="{{ request()->routeIs('modul.*', 'login') ? 'active' : '' }}">Modul RBAC</a>
+            <a href="{{ route('modul.index') }}" class="{{ request()->routeIs('modul.*') ? 'active' : '' }}">Modul RBAC</a>
             <a href="{{ route('merek.index') }}" class="{{ request()->routeIs('merek.*') ? 'active' : '' }}">Merek</a>
             <a href="{{ route('produk.index') }}" class="{{ request()->routeIs('produk.*') ? 'active' : '' }}">Produk</a>
             <a href="{{ route('varian.index') }}" class="{{ request()->routeIs('varian.*') ? 'active' : '' }}">Varian</a>
             <a href="{{ route('voucher.index') }}" class="{{ request()->routeIs('voucher.*') ? 'active' : '' }}">Voucher</a>
             <a href="{{ route('pengiriman.index') }}" class="{{ request()->routeIs('pengiriman.*') ? 'active' : '' }}">Ekspedisi</a>
         </nav>
+
+        <div class="nav-auth">
+            @auth
+                <span class="nav-user-pill">
+                    {{ auth()->user()->name }} (<strong>{{ auth()->user()->role }}</strong>)
+                </span>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-nav-auth">Logout</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="btn-nav-auth">Login</a>
+            @endauth
+        </div>
     </header>
 
     <main class="container">

@@ -69,6 +69,60 @@ header nav a.active {
     color: #101d3d;
 }
 
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-auth form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.nav-user-pill {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.nav-user-pill strong {
+    color: #f5c542;
+}
+
+.btn-nav-auth {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid #f5c542;
+    background-color: #f5c542;
+    color: #101d3d;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-nav-auth:hover {
+    background-color: #e4b52e;
+    border-color: #e4b52e;
+}
+
+.demo-box {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid #e1e5ed;
+}
+
+.demo-box p {
+    color: #596273;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
 /* MAIN CONTAINER */
 .container {
     width: 90%;

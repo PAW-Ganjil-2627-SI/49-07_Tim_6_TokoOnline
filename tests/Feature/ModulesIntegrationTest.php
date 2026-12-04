@@ -224,4 +224,28 @@ class ModulesIntegrationTest extends TestCase
         $this->delete("/voucher/{$voucher->id}")->assertRedirect('/voucher');
         $this->assertDatabaseMissing('vouchers', ['id' => $voucher->id]);
     }
+
+    public function test_email_password_login_and_logout_flow(): void
+    {
+        $this->seed(UserSeeder::class);
+
+        $this->get('/')->assertStatus(200)->assertSee('Login');
+
+        $this->post('/login', [
+            'email' => 'admin@gmail.com',
+            'password' => 'wrong-password',
+        ])->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        $this->post('/login', [
+            'email' => 'admin@gmail.com',
+            'password' => 'password123',
+        ])->assertRedirect('/');
+        $this->assertAuthenticated();
+
+        $this->get('/')->assertStatus(200)->assertSee('Administrator')->assertSee('Logout');
+
+        $this->post('/logout')->assertRedirect('/login');
+        $this->assertGuest();
+    }
 }

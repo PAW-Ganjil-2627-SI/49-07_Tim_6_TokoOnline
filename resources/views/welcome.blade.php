@@ -4,6 +4,10 @@
 @section('subtitle', 'Portal Terpadu — Kelompok 6 Toko Online')
 
 @section('content')
+    @if (session('pesan'))
+        <div class="alert-success">{{ session('pesan') }}</div>
+    @endif
+
     @if (session('error'))
         <div class="alert-error">{{ session('error') }}</div>
     @endif
